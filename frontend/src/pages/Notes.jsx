@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 
 const STORAGE_KEY = "samar-notes";
+const BACKEND_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 function Notes() {
   const [notes, setNotes] = useState(() => {
@@ -115,7 +117,7 @@ function Notes() {
     setAiError("");
   }
 
-  // SEND MESSAGE TO LOCAL AI
+  // SEND MESSAGE TO SAMAR AI BACKEND
   async function sendAIMessage(customMessage) {
     const message = (customMessage || aiInput).trim();
 
@@ -164,7 +166,7 @@ Assistant:`;
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/chat",
+        `${BACKEND_URL}/api/chat`,
         {
           method: "POST",
           headers: {
@@ -196,7 +198,7 @@ Assistant:`;
     } catch (error) {
       setAiError(
         error.message ||
-          "Unable to connect to SAMAR AI. Check whether Ollama and the backend are running."
+          "Unable to connect to SAMAR AI. Check whether the backend is running."
       );
     } finally {
       setAiLoading(false);
@@ -420,7 +422,7 @@ Assistant:`;
 
           <div className="notes-ai-status">
             <span className="notes-ai-status-dot"></span>
-            Local AI
+            AI Connected
           </div>
         </div>
 
@@ -506,11 +508,13 @@ Assistant:`;
                 </div>
               )}
 
-              <div ref={(element) => {
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                }
-              }} />
+              <div
+                ref={(element) => {
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+              />
             </div>
           )}
         </div>
@@ -551,7 +555,7 @@ Assistant:`;
         </form>
 
         <div className="notes-ai-footer">
-          Powered by your local Ollama AI model
+          Powered by SAMAR AI backend
           <button type="button" onClick={clearAIChat}>
             Clear conversation
           </button>

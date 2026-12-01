@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 
 const DECKS_STORAGE_KEY = "samar-flashcard-decks";
 const TASKS_STORAGE_KEY = "samar-tasks";
-const BACKEND_URL = "http://localhost:3001";
+const BACKEND_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 function addDays(dateValue, days) {
   const date = new Date(dateValue);
